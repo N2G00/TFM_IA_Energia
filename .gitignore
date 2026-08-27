@@ -1,0 +1,23 @@
+# Secrets
+.env
+.env.*
+!.env.example
+credenciales_google.json
+*.pem
+*.key
+
+# Backups
+*.backup
+*.bak
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+mi_entorno/
+venv/
+.venv/
+
+# macOS
+.DS_Store

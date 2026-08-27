@@ -1,0 +1,126 @@
+[
+  {
+    "profile_version": 1,
+    "profile_id": "generic_moisture_sensor_v1",
+    "enabled": true,
+    "validated": true,
+    "confidence": 0.98,
+    "source": "llm",
+    "match": {
+      "domain": "binary_sensor",
+      "device_class": "moisture"
+    },
+    "semantic": {
+      "capability": "water_leak",
+      "category": "safety",
+      "value_type": "boolean"
+    },
+    "transform": {
+      "type": "boolean_map",
+      "true_values": [
+        "on",
+        "wet"
+      ],
+      "false_values": [
+        "off",
+        "dry"
+      ]
+    },
+    "policy": {
+      "type": "immediate",
+      "signal_type": "WATER_LEAK_DETECTED",
+      "activation_value": true,
+      "priority": "critical"
+    }
+  },
+  {
+    "profile_version": 1,
+    "enabled": true,
+    "validated": true,
+    "source": "llm",
+    "match": {
+      "domain": "sensor",
+      "device_class": "enum",
+      "manufacturer": "IKEA of Sweden",
+      "model": "ALPSTUGA air quality monitor"
+    },
+    "semantic": {
+      "capability": "air_quality_level",
+      "category": "environment",
+      "value_type": "enum"
+    },
+    "transform": {
+      "type": "identity"
+    },
+    "policy": {
+      "type": "contextual",
+      "priority": "normal"
+    },
+    "profile_id": "learned_air_quality_level_c06016c06347",
+    "confidence": 0.9
+  },
+  {
+    "profile_version": 1,
+    "enabled": true,
+    "validated": true,
+    "source": "llm",
+    "match": {
+      "domain": "sensor",
+      "device_class": "sound_pressure",
+      "manufacturer": null,
+      "model": null
+    },
+    "semantic": {
+      "capability": "sound_pressure",
+      "category": "environment",
+      "value_type": "numeric"
+    },
+    "transform": {
+      "type": "identity"
+    },
+    "policy": {
+      "type": "contextual",
+      "priority": "normal"
+    },
+    "profile_id": "learned_sound_pressure_3554e5827979",
+    "confidence": 0.95
+  },
+  {
+    "profile_version": 1,
+    "profile_id": "test_water_level",
+    "enabled": false,
+    "validated": true,
+    "confidence": 0.9,
+    "source": "manual",
+    "match": {
+      "domain": "sensor",
+      "unit": "%"
+    },
+    "semantic": {
+      "capability": "water_level",
+      "category": "environment",
+      "value_type": "numeric"
+    },
+    "transform": {
+      "type": "numeric"
+    },
+    "policy": {
+      "type": "contextual",
+      "priority": "normal"
+    },
+    "detection": {
+      "type": "threshold",
+      "operator": ">=",
+      "value": 90,
+      "signal_type": "LEVEL_ABOVE_LIMIT",
+      "assessment": {
+        "severity": "high",
+        "confidence": 0.9,
+        "persistence": "sustained",
+        "energy_impact": "none",
+        "comfort_impact": "medium",
+        "user_relevance": "high"
+      }
+    }
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "entities": {
+    "c06016c0634797dbb206a84a6bb20e89e8419b9854bcc61e6115bce4e21145de": {
+      "fingerprint": "c06016c0634797dbb206a84a6bb20e89e8419b9854bcc61e6115bce4e21145de",
+      "status": "PROFILE_INSTALLED",
+      "first_seen": "2026-08-26T10:27:24.947180+00:00",
+      "last_seen": "2026-08-26T15:50:50.111934+00:00",
+      "attempts": 1,
+      "profile_id": "learned_air_quality_level_c06016c06347",
+      "last_error": null,
+      "metadata": {
+        "entity": {
+          "entity_id": "sensor.alpstuga_air_quality_monitor_calidad_del_aire",
+          "name": "ALPSTUGA air quality monitor Calidad del aire",
+          "domain": "sensor",
+          "device_class": "enum",
+          "state_class": null,
+          "unit": null,
+          "example_state": "good"
+        },
+        "device": {
+          "device_id": "bd76273d3ae1992c0b1aaf0fe61f55c3",
+          "name": "ALPSTUGA air quality monitor",
+          "manufacturer": "IKEA of Sweden",
+          "model": "ALPSTUGA air quality monitor"
+        },
+        "area": {
+          "id": "salon",
+          "name": "Salón"
+        }
+      }
+    },
+    "3554e58279793af3293bb258e8b8c51f98c18f68bdbdf812139844b7b3d8344f": {
+      "fingerprint": "3554e58279793af3293bb258e8b8c51f98c18f68bdbdf812139844b7b3d8344f",
+      "status": "PROFILE_INSTALLED",
+      "first_seen": "2026-08-26T16:19:26.194875+00:00",
+      "last_seen": "2026-08-26T16:19:45.648440+00:00",
+      "attempts": 1,
+      "profile_id": "learned_sound_pressure_3554e5827979",
+      "last_error": null,
+      "metadata": {
+        "entity": {
+          "entity_id": "sensor.fake_noise_sensor",
+          "name": "Noise level sensor",
+          "domain": "sensor",
+          "device_class": "sound_pressure",
+          "state_class": "measurement",
+          "unit": "dB",
+          "example_state": "42"
+        },
+        "device": {
+          "device_id": "fake-noise-device-001",
+          "name": "Noise Sensor X1",
+          "manufacturer": "TFM Test",
+          "model": "Noise X1"
+        },
+        "area": {
+          "id": "salon",
+          "name": "Salón"
+        }
+      }
+    }
+  }
+}
