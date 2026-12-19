@@ -21,3 +21,8 @@ venv/
 
 # macOS
 .DS_Store
+
+# Notas personales de la defensa (no se publican)
+ETUDE_SYSTEME.txt
+FICHE_REVISION_RAPIDE.txt
+GUION_DEFENSA.txt

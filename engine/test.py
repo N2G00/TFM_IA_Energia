@@ -1,0 +1,1 @@
+print(_texto_lower("SGVGW"))
