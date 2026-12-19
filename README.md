@@ -1,16 +1,20 @@
-# Asistente inteligente para la optimización energética y la seguridad del hogar
+# Agente de IA con MCP para el hogar inteligente
 
-Trabajo final del **Máster en Desarrollo de Software** (Universidad de Granada, especialidad IoT), 2025–2026.
+**Caso de uso: gestión energética y seguridad del hogar.** Trabajo final del **Máster en Desarrollo de Software** (Universidad de Granada, especialidad IoT), 2025–2026.
 
-Un asistente basado en **LLMs** que se conecta a **Home Assistant** a través de un **servidor MCP en Python**, para que un agente de IA pueda leer los sensores y dispositivos de una vivienda, razonar sobre ellos y proponer o ejecutar acciones, con el usuario al otro lado de **Telegram**.
+Un agente basado en **LLMs** que razona sobre datos de sensores y dispositivos reales y actúa sobre ellos a través de un **servidor MCP en Python**, con el usuario al otro lado de **Telegram**. Elegí la energía del hogar como problema real sobre el que construir; la arquitectura (agente + herramientas MCP + motor de eventos + orquestación con n8n) es reutilizable en otros dominios.
 
-## Qué hace
+## Qué demuestra este proyecto
 
-- **Servidor MCP en Python** ([FastMCP](https://gofastmcp.com)) con 26 herramientas para que un agente de IA consulte y controle dispositivos y sensores de Home Assistant: estado y control de entidades, perfil del hogar, mediciones de consumo, tareas programadas, etc.
-- **Optimización energética y recomendaciones proactivas.** Cruza el precio de la electricidad (API de ESIOS), el estado de los sensores y la temperatura, y el calendario del usuario. Calcula el mejor horario para consumir y propone acciones; el usuario las confirma con botones Sí/No en Telegram antes de que se ejecuten.
-- **Motor proactivo multiusuario.** Un proceso que corre de forma continua, se conecta por WebSocket al Home Assistant de cada usuario, clasifica cada sensor por capacidad (incluidas las de seguridad: humo, fuga de agua, gas, CO) y avisa por Telegram sin que nadie pregunte.
-- **Análisis de facturas eléctricas.** Un flujo de n8n extrae los datos de la factura; el sistema las guarda en Cloud Firestore y las compara con el histórico del hogar para generar un informe en lenguaje natural.
-- **Gestión de usuarios y datos en Cloud Firestore**, con una configuración de Home Assistant independiente por usuario.
+- **Diseño de herramientas para agentes de IA.** Un servidor MCP ([FastMCP](https://gofastmcp.com)) con 26 herramientas para que un agente consulte y controle sistemas externos (aquí, Home Assistant): estado y control de entidades, perfil del hogar, mediciones, tareas programadas, etc.
+- **Agentes con LLMs orquestados con n8n**, con confirmación explícita del usuario (botones Sí/No en Telegram) antes de ejecutar cualquier acción.
+- **Un motor proactivo multiusuario.** Un proceso que corre de forma continua, se conecta por WebSocket al Home Assistant de cada usuario, clasifica cada sensor por capacidad (energía, confort, seguridad: humo, fugas, gas, CO) y avisa sin que nadie pregunte.
+- **Integración de datos y servicios externos:** API de precios de electricidad (ESIOS), calendario del usuario y análisis de facturas con un flujo de n8n, con los datos guardados en **Cloud Firestore**.
+- **Arquitectura multiusuario**, con la configuración de Home Assistant independiente por usuario.
+
+### El caso de uso: energía del hogar
+
+El agente cruza el precio de la electricidad, el estado de los sensores, la temperatura y el calendario del usuario; calcula el mejor horario para consumir y propone acciones de ahorro. También compara las facturas con el histórico del hogar y genera un informe en lenguaje natural.
 
 ## Arquitectura
 
